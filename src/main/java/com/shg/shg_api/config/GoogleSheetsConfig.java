@@ -12,27 +12,60 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.io.ByteArrayInputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.util.Collections;
 
 @Configuration
 public class GoogleSheetsConfig {
 
-    @Value("${google.sheets.credentials-path}")
+    @Value("${google.sheets.credentials-path:}")
     private String credentialsPath;
+
+    @Value("${google.sheets.credentials-json:}")
+    private String credentialsJson;
 
     @Bean
     public Sheets googleSheetsService()
             throws IOException, GeneralSecurityException {
 
-        GoogleCredentials credentials =
-                GoogleCredentials.fromStream(
-                        new FileInputStream(credentialsPath))
-                .createScoped(
-                        Collections.singleton(
-                                SheetsScopes.SPREADSHEETS_READONLY));
+        GoogleCredentials credentials;
+
+        // Railway: Read credentials from environment variable
+        if (credentialsJson != null && !credentialsJson.isBlank()) {
+
+            try (InputStream inputStream =
+                    new ByteArrayInputStream(
+                            credentialsJson.getBytes(StandardCharsets.UTF_8))) {
+
+                credentials = GoogleCredentials.fromStream(inputStream);
+            }
+
+        }
+        // Local development: Read credentials from file
+        else if (credentialsPath != null && !credentialsPath.isBlank()) {
+
+            try (FileInputStream inputStream =
+                    new FileInputStream(credentialsPath)) {
+
+                credentials = GoogleCredentials.fromStream(inputStream);
+            }
+
+        } else {
+            throw new IllegalStateException(
+                    "Google Sheets credentials are not configured."
+            );
+        }
+
+        credentials = credentials.createScoped(
+                Collections.singleton(
+                        SheetsScopes.SPREADSHEETS_READONLY
+                )
+        );
 
         return new Sheets.Builder(
                 GoogleNetHttpTransport.newTrustedTransport(),
