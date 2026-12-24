@@ -8,7 +8,7 @@ The application uses a cloud-hosted Spring Boot backend, a MySQL database, and G
 
 ---
 
-# 🚀 Project Overview
+## 🚀 Project Overview
 
 The main objective of this project is to provide a simple and centralized platform for finding SHG-related information without manually searching large spreadsheets.
 
@@ -16,7 +16,7 @@ The application retrieves information from a cloud-hosted database that is perio
 
 It is designed to be accessible from Android devices through the internet.
 
-# ✨ Key Features
+## ✨ Key Features
 
 - User Authentication: Secure login system with JWT-based authentication.
 - Multiple User Support: Supports multiple user accounts.
@@ -28,9 +28,9 @@ It is designed to be accessible from Android devices through the internet.
 - Internet Accessibility: Access the application from different locations using a cloud-hosted backend.
 - REST API Integration: Android application communicates with the backend through REST APIs.
 
-# 🛠️ Technologies Used
+## 🛠️ Technologies Used
 
-# 1. Android Application (Frontend)
+### 1. Android Application (Frontend)
 
 Technology| Purpose
 Java| Main programming language for Android development
@@ -41,7 +41,7 @@ HTTP/HTTPS| Communication with the backend API
 JSON| Sending and receiving API data
 SharedPreferences| Storing the login session and authentication information
 
-# 2. Backend Development
+### 2. Backend Development
 
 Technology| Purpose
 Java| Backend programming language
@@ -52,7 +52,7 @@ Spring Security| Securing application endpoints
 JWT (JSON Web Token)| User authentication and authorization
 Maven| Backend dependency management and build automation
 
-# 3. Database Management
+### 3. Database Management
 
 MySQL
 
@@ -63,7 +63,7 @@ Main database tables:
 - "shg_members" – Stores SHG-related information.
 - "app_users" – Stores application user details and password hashes.
 
-# 4. Google Sheets Integration
+### 4. Google Sheets Integration
 
 Google Sheets API
 
@@ -78,7 +78,7 @@ Synchronization includes:
 - Updating existing records.
 - Removing records that have been deleted from the source sheet.
 
-# 5. Cloud Hosting and Deployment
+### 5. Cloud Hosting and Deployment
 
 Platform / Tool| Purpose
 Railway| Cloud hosting for the Spring Boot backend and MySQL database
@@ -86,7 +86,7 @@ GitHub| Source code management and version control
 Git| Tracking and managing project changes
 HTTPS| Secure communication between the Android application and backend
 
-# 🏗️ System Architecture
+## 🏗️ System Architecture
 
 The application follows a client-server architecture.
 
@@ -113,7 +113,7 @@ The application follows a client-server architecture.
     GOOGLE SHEETS
     (SHG Data Source)
 
-# How the Application Works
+### How the Application Works
 
 1. The user opens the Android application.
 2. The user logs in using their registered credentials.
@@ -125,7 +125,7 @@ The application follows a client-server architecture.
 8. The matching information is returned to the Android application.
 9. The backend periodically synchronizes the database with Google Sheets.
 
-# 🔄 Automatic Data Synchronization
+## 🔄 Automatic Data Synchronization
 
 The application uses a scheduled synchronization service in Spring Boot.
 
@@ -139,7 +139,7 @@ Update| Updates existing SHG information
 Delete| Removes records deleted from the source sheet
 Skip| Skips records that cannot be processed
 
-# 🔐 Security Features
+## 🔐 Security Features
 
 - JWT-based authentication.
 - Protected REST API endpoints.
@@ -148,7 +148,7 @@ Skip| Skips records that cannot be processed
 - Google Service Account credentials managed through environment variables in cloud deployment.
 - HTTPS communication between the Android application and the hosted backend.
 
-# ☁️ Deployment
+## ☁️ Deployment
 
 The backend application and MySQL database are hosted on Railway.
 
@@ -158,11 +158,11 @@ Backend API Base URL:
 
 The Android application communicates with this hosted backend, allowing users to access the system over the internet without requiring a local computer or local server.
 
-# 📂 Project Modules
+## 📂 Project Modules
 
 The project consists of two main parts:
 
-# Android Application
+### Android Application
 
 - Login screen
 - Authentication handling
@@ -171,7 +171,7 @@ The project consists of two main parts:
 - SHG Name search
 - Search result display
 
-# Spring Boot Backend
+### Spring Boot Backend
 
 - Authentication and authorization
 - SHG search REST APIs
@@ -180,7 +180,7 @@ The project consists of two main parts:
 - Scheduled synchronization
 - User account management
 
-# 🎯 Project Objectives
+## 🎯 Project Objectives
 
 - Simplify access to SHG-related information.
 - Reduce manual searching in large spreadsheets.
@@ -189,7 +189,7 @@ The project consists of two main parts:
 - Provide secure access through user authentication.
 - Make the information accessible through Android mobile devices.
 
-# 🔮 Future Enhancements
+## 🔮 Future Enhancements
 
 - Advanced search and filtering.
 - Export search results to PDF or Excel.
@@ -198,7 +198,7 @@ The project consists of two main parts:
 - Search history.
 - Additional reporting features.
 
-# 👨‍💻 Development Information
+## 👨‍💻 Development Information
 
 Project Name: SHG Information Finder
 Project Type: Android Mobile Application with Cloud Backend
